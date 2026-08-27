@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Documents - DocHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">📚 DocHub</h1>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="browse.html">Browse Documents</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="browse-container">
+        <h1>Available Documents</h1>
+        <div class="documents-grid" id="documentsGrid">
+            <!-- Documents will be loaded here -->
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Request Access</h2>
+            <div class="document-info" id="modalDocInfo"></div>
+            <div class="payment-instructions">
+                <h3>Payment Instructions</h3>
+                <p>Please send payment to:</p>
+                <p class="payment-number">0119344200</p>
+                <p>After making payment, submit the form below to request access.</p>
+            </div>
+            <form id="accessRequestForm">
+                <input type="hidden" id="docId" name="docId">
+                <div class="form-group">
+                    <label for="userName">Your Full Name:</label>
+                    <input type="text" id="userName" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Your Email:</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="userPhone">Your Phone Number:</label>
+                    <input type="tel" id="userPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="paymentRef">Payment Reference/Transaction ID:</label>
+                    <input type="text" id="paymentRef" required>
+                </div>
+                <button type="submit" class="submit-btn">Submit Access Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Review Section -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <span class="close review-close">&times;</span>
+            <h2>Write a Review</h2>
+            <form id="reviewForm">
+                <input type="hidden" id="reviewDocId" name="reviewDocId">
+                <div class="form-group">
+                    <label for="reviewerName">Your Name:</label>
+                    <input type="text" id="reviewerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="reviewRating">Rating:</label>
+                    <select id="reviewRating" required>
+                        <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+                        <option value="4">⭐⭐⭐⭐ (Very Good)</option>
+                        <option value="3">⭐⭐⭐ (Good)</option>
+                        <option value="2">⭐⭐ (Fair)</option>
+                        <option value="1">⭐ (Poor)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reviewText">Your Review:</label>
+                    <textarea id="reviewText" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

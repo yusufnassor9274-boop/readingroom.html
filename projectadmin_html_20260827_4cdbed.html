@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - DocHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">📚 DocHub Admin</h1>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="browse.html">Browse Documents</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="admin-container">
+        <div class="admin-header">
+            <h1>Admin Panel</h1>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+
+        <!-- Admin Login -->
+        <div id="loginSection" class="login-section">
+            <h2>Admin Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminPassword">Password:</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="dashboardSection" style="display: none;">
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showTab('uploadTab')">Upload Document</button>
+                <button class="tab-btn" onclick="showTab('requestsTab')">Access Requests</button>
+                <button class="tab-btn" onclick="showTab('documentsTab')">My Documents</button>
+                <button class="tab-btn" onclick="showTab('reviewsTab')">Reviews</button>
+            </div>
+
+            <!-- Upload Document Tab -->
+            <div id="uploadTab" class="tab-content active">
+                <h2>Upload New Document</h2>
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label for="docTitle">Document Title:</label>
+                        <input type="text" id="docTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="docDescription">Description:</label>
+                        <textarea id="docDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="docPrice">Price (Optional):</label>
+                        <input type="text" id="docPrice" placeholder="e.g., $10 or Ksh 500">
+                    </div>
+                    <div class="form-group">
+                        <label for="docFile">Document File:</label>
+                        <input type="file" id="docFile" accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.xls,.xlsx" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Upload Document</button>
+                </form>
+            </div>
+
+            <!-- Access Requests Tab -->
+            <div id="requestsTab" class="tab-content">
+                <h2>Pending Access Requests</h2>
+                <div id="requestsList"></div>
+            </div>
+
+            <!-- Documents Tab -->
+            <div id="documentsTab" class="tab-content">
+                <h2>Uploaded Documents</h2>
+                <div id="adminDocumentsList"></div>
+            </div>
+
+            <!-- Reviews Tab -->
+            <div id="reviewsTab" class="tab-content">
+                <h2>Document Reviews</h2>
+                <div id="reviewsList"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

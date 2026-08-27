@@ -1,0 +1,30 @@
+
+## How to Use:
+
+1. **Save all files** in the same folder on your computer
+2. **Open the files** - Double-click `index.html` to start
+3. **Admin Access**: 
+   - Go to `admin.html`
+   - Login with password: `admin123`
+   - Change this password in `app.js` for security
+
+4. **Upload Documents**:
+   - Login as admin
+   - Go to "Upload Document" tab
+   - Fill in details and upload your file
+
+5. **Payment Flow**:
+   - Users browse documents
+   - Request access by providing payment reference
+   - You verify payment manually
+   - Approve or reject their request
+
+6. **Reviews**: Users can write reviews for any document
+
+**Important Notes:**
+- This is a client-side only app (no server required)
+- All data is stored in the browser's localStorage
+- For production use with multiple users, you'll need a backend server
+- You can deploy these files to any static hosting service
+
+The website is fully functional for a single computer scenario. For real-world use with multiple users accessing from different locations, you would need to implement a backend server and database. Would you like me to provide a version with backend integration (like Firebase or a Node.js server)?
