@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Reading Room — Document Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1B2420;
+    --bg-alt:#141C18;
+    --paper:#EFE7D3;
+    --paper-line:#D8CBA8;
+    --ink:#23281F;
+    --ink-soft:#5B5645;
+    --stamp:#A6342B;
+    --gold:#B08A3E;
+    --cream:#EDE7D8;
+    --cream-soft:#B9C2B7;
+    --danger:#A6342B;
+    --ok:#4C6E4F;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    background-image:
+      radial-gradient(circle at 10% 0%, rgba(255,255,255,0.03), transparent 40%),
+      radial-gradient(circle at 90% 100%, rgba(255,255,255,0.02), transparent 40%);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+  }
+  h1,h2,h3,.serif{font-family:'Source Serif 4',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- shell ---------- */
+  header.top{
+    padding:28px 32px 20px;
+    border-bottom:1px solid rgba(237,231,216,0.12);
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;
+  }
+  .brand{display:flex;flex-direction:column;gap:2px;}
+  .brand .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);
+  }
+  .brand h1{font-size:28px;margin:0;font-weight:600;letter-spacing:.01em;}
+  nav.tabs{display:flex;gap:2px;background:var(--bg-alt);padding:4px;border-radius:8px;}
+  nav.tabs button{
+    background:transparent;border:none;color:var(--cream-soft);
+    padding:9px 16px;border-radius:6px;font-size:13px;letter-spacing:.03em;
+    text-transform:uppercase;font-weight:500;
+  }
+  nav.tabs button.active{background:var(--paper);color:var(--ink);}
+
+  main{max-width:1080px;margin:0 auto;padding:36px 32px 80px;}
+  .section-title{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;}
+  .section-title h2{font-size:22px;margin:0;font-weight:600;}
+  .section-title .count{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--cream-soft);}
+
+  /* ---------- catalog cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;}
+  .card{
+    position:relative;background:var(--paper);color:var(--ink);
+    border-radius:3px;padding:26px 20px 20px;
+    box-shadow:0 14px 24px rgba(0,0,0,0.28), 0 2px 0 rgba(0,0,0,0.15);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .card .holes{position:absolute;top:9px;left:0;right:0;display:flex;justify-content:center;gap:150px;}
+  .card .holes span{width:8px;height:8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,0.4);}
+  .card .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+  .card h3{margin:0;font-size:19px;line-height:1.25;}
+  .card .author{font-size:12.5px;color:var(--ink-soft);font-style:italic;}
+  .card p.desc{font-size:13.5px;line-height:1.5;color:var(--ink);margin:2px 0 4px;}
+  .card .meta-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px dashed var(--paper-line);}
+  .price{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--stamp);}
+  .stars{font-size:12px;color:var(--gold);letter-spacing:1px;}
+  .card .actions{display:flex;gap:8px;margin-top:6px;}
+  .btn{
+    border:1px solid transparent;border-radius:5px;padding:9px 14px;font-size:13px;
+    font-weight:600;letter-spacing:.02em;text-align:center;
+  }
+  .btn-primary{background:var(--ink);color:var(--paper);}
+  .btn-primary:hover{background:#141812;}
+  .btn-ghost{background:transparent;border:1px solid var(--paper-line);color:var(--ink);}
+  .btn-ghost:hover{background:rgba(0,0,0,0.05);}
+  .btn-stamp{background:var(--stamp);color:#fff;}
+  .btn-danger{background:transparent;color:var(--stamp);border:1px solid var(--stamp);}
+  .btn-block{width:100%;}
+  .btn-sm{padding:6px 10px;font-size:12px;}
+
+  .reviews-toggle{background:none;border:none;color:var(--ink-soft);font-size:12px;text-decoration:underline;padding:0;text-align:left;}
+  .reviews-panel{margin-top:8px;border-top:1px dashed var(--paper-line);padding-top:10px;display:none;flex-direction:column;gap:8px;}
+  .reviews-panel.open{display:flex;}
+  .review{font-size:12.5px;line-height:1.4;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,0.06);}
+  .review .rname{font-weight:600;}
+  .badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.05em;
+    text-transform:uppercase;padding:2px 6px;border-radius:3px;margin-left:6px;position:relative;top:-1px;}
+  .badge-verified{background:rgba(76,110,79,0.15);color:var(--ok);}
+  .badge-pending{background:rgba(176,138,62,0.18);color:var(--gold);}
+  .badge-interest{background:rgba(35,40,31,0.08);color:var(--ink-soft);}
+
+  form.mini{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  input,textarea,select{
+    font-family:'Inter',sans-serif;font-size:13px;padding:9px 10px;border-radius:5px;
+    border:1px solid var(--paper-line);background:#fff;color:var(--ink);width:100%;
+  }
+  textarea{resize:vertical;min-height:56px;}
+  label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:600;margin-bottom:2px;display:block;}
+  .field{display:flex;flex-direction:column;}
+
+  /* ---------- panels on dark bg (admin / status / empty) ---------- */
+  .panel{
+    background:var(--bg-alt);border:1px solid rgba(237,231,216,0.1);
+    border-radius:8px;padding:26px;
+  }
+  .empty{padding:50px 20px;text-align:center;color:var(--cream-soft);}
+  .empty .glyph{font-size:30px;margin-bottom:10px;opacity:.5;}
+
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(10,14,11,0.72);
+    display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;
+  }
+  .modal{
+    background:var(--paper);color:var(--ink);border-radius:6px;max-width:440px;width:100%;
+    padding:28px;max-height:88vh;overflow-y:auto;position:relative;
+  }
+  .modal .close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:18px;color:var(--ink-soft);}
+  .modal h3{margin-top:0;}
+  .pay-box{
+    background:#fff;border:1px dashed var(--stamp);border-radius:5px;padding:14px 16px;margin:14px 0;
+  }
+  .pay-box .num{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;color:var(--stamp);letter-spacing:.03em;}
+  .pay-box .label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);}
+
+  /* ---------- ticket / stamp ---------- */
+  .ticket{
+    background:#fff;border-radius:6px;position:relative;padding:22px 20px;margin-top:14px;
+    background-image:
+      radial-gradient(circle at 0 50%, var(--paper) 9px, transparent 9.5px),
+      radial-gradient(circle at 100% 50%, var(--paper) 9px, transparent 9.5px);
+  }
+  .ticket .id{font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:.05em;}
+  .ticket .status-line{display:flex;align-items:center;gap:10px;margin-top:8px;}
+  .stamp{
+    width:96px;height:96px;border-radius:50%;border:3px double var(--stamp);color:var(--stamp);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    transform:rotate(-11deg);font-family:'IBM Plex Mono',monospace;font-weight:700;
+    letter-spacing:.06em;font-size:12px;mix-blend-mode:multiply;opacity:.88;text-align:center;line-height:1.25;
+    margin:10px auto 4px;
+  }
+  .stamp.reject{border-color:var(--ink-soft);color:var(--ink-soft);}
+  .stamp.pending{border-color:var(--gold);color:var(--gold);opacity:.6;}
+
+  /* ---------- admin table ---------- */
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;
+     text-transform:uppercase;color:var(--cream-soft);padding:8px 10px;border-bottom:1px solid rgba(237,231,216,0.15);}
+  td{padding:10px;border-bottom:1px solid rgba(237,231,216,0.06);vertical-align:top;}
+  .status-tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;padding:3px 8px;border-radius:3px;}
+  .status-tag.pending{background:rgba(176,138,62,0.18);color:var(--gold);}
+  .status-tag.approved{background:rgba(76,110,79,0.2);color:#8FBF93;}
+  .status-tag.rejected{background:rgba(166,52,43,0.2);color:#E28A82;}
+
+  .lock-screen{max-width:380px;margin:60px auto;text-align:center;}
+  .lock-screen input{margin-top:14px;text-align:center;letter-spacing:.1em;}
+  footer.foot{text-align:center;padding:30px;color:var(--cream-soft);font-size:12px;font-family:'IBM Plex Mono',monospace;}
+  .hint{font-size:11.5px;color:var(--cream-soft);margin-top:6px;line-height:1.5;}
+  .hint.dark{color:var(--ink-soft);}
+  .divider{border:none;border-top:1px solid rgba(237,231,216,0.12);margin:32px 0;}
+  @media (max-width:640px){
+    header.top{padding:20px;}
+    main{padding:24px 16px 60px;}
+    .row2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   CONFIG — change this before you share the link with anyone
+   ========================================================= */
+const ADMIN_PASSCODE = "1234omar";   // <-- change this
+const PAYMENT_NUMBER  = "0119344200";
+const CURRENCY         = "KSh";
+
+/* =========================================================
+   STORAGE HELPERS  (shared = everyone sees the same catalog)
+   Falls back to this browser's localStorage if window.storage
+   isn't available (e.g. opened outside Claude's artifact/share
+   viewer) so the page still works for local testing — note that
+   a localStorage fallback is NOT shared between different visitors.
+   ========================================================= */
+let usingFallbackStorage = false;
+async function loadList(key){
+  try{
+    if(!window.storage) throw new Error("no window.storage");
+    const r = await window.storage.get(key, true);
+    return r && r.value ? JSON.parse(r.value) : [];
+  }catch(e){
+    usingFallbackStorage = true;
+    const raw = localStorage.getItem("rr_"+key);
+    return raw ? JSON.parse(raw) : [];
+  }
+}
+async function saveList(key, arr){
+  try{
+    if(!window.storage) throw new Error("no window.storage");
+    await window.storage.set(key, JSON.stringify(arr), true);
+  }catch(e){
+    usingFallbackStorage = true;
+    localStorage.setItem("rr_"+key, JSON.stringify(arr));
+  }
+}
+function uid(prefix){
+  return prefix + "-" + Date.now().toString(36).toUpperCase().slice(-4) + Math.random().toString(36).slice(2,6).toUpperCase();
+}
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function fmtDate(ts){
+  return new Date(ts).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+}
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let documents = [];
+let requests  = [];
+let reviews   = [];
+let view      = "browse";         // browse | admin | status
+let isAdmin   = sessionStorage.getItem("rr_admin") === "true";
+let adminTab  = "requests";       // requests | documents | reviews
+let openReviewsFor = null;
+let statusResult = null;
+let statusError = null;
+
+async function bootstrap(){
+  [documents, requests, reviews] = await Promise.all([
+    loadList("documents"), loadList("requests"), loadList("reviews")
+  ]);
+  render();
+}
+
+/* =========================================================
+   DERIVED HELPERS
+   ========================================================= */
+function docReviews(docId){ return reviews.filter(r => r.docId === docId); }
+function avgRating(docId){
+  const rs = docReviews(docId);
+  if(!rs.length) return 0;
+  return rs.reduce((a,r)=>a+r.rating,0) / rs.length;
+}
+function starString(n){
+  const full = Math.round(n);
+  return "★".repeat(full) + "☆".repeat(5-full);
+}
+function pendingRequests(){ return requests.filter(r=>r.status==="pending"); }
+function isVerifiedForDoc(docId, name, phone){
+  return requests.some(r => r.docId===docId && r.status==="approved" &&
+    r.phone.trim()===phone.trim() && r.name.trim().toLowerCase()===name.trim().toLowerCase());
+}
+
+/* =========================================================
+   RENDER — top level
+   ========================================================= */
+function render(){
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    ${renderHeader()}
+    <main>${
+      view==="browse" ? renderBrowse() :
+      view==="status" ? renderStatus() :
+      renderAdmin()
+    }</main>
+    <footer class="foot">THE READING ROOM · DOCUMENT LIBRARY · PAY, THEN WAIT FOR THE STAMP</footer>
+    ${window._activeModal ? window._activeModal() : ""}
+  `;
+  attachHandlers();
+}
+
+function renderHeader(){
+  return `
+  <header class="top">
+    <div class="brand">
+      <span class="eyebrow">Document Library</span>
+      <h1>The Reading Room</h1>
+    </div>
+    <nav class="tabs">
+      <button data-nav="browse" class="${view==='browse'?'active':''}">Browse</button>
+      <button data-nav="status" class="${view==='status'?'active':''}">My Request</button>
+      <button data-nav="admin" class="${view==='admin'?'active':''}">Admin</button>
+    </nav>
+  </header>`;
+}
+
+/* =========================================================
+   BROWSE VIEW
+   ========================================================= */
+function renderBrowse(){
+  if(!documents.length){
+    return `<div class="panel empty"><div class="glyph">◌</div>No documents on the shelf yet. Check back soon.</div>`;
+  }
+  return `
+    <div class="section-title"><h2>Catalog</h2><span class="count">${documents.length} document${documents.length===1?'':'s'}</span></div>
+    <div class="grid">
+      ${documents.map(renderCard).join("")}
+    </div>`;
+}
+
+function renderCard(doc){
+  const rs = docReviews(doc.id);
+  const avg = avgRating(doc.id);
+  const open = openReviewsFor === doc.id;
+  return `
+  <div class="card" data-doc="${doc.id}">
+    <div class="holes"><span></span><span></span></div>
+    <span class="eyebrow">Catalog No. ${esc(doc.id)}</span>
+    <h3>${esc(doc.title)}</h3>
+    ${doc.author ? `<div class="author">by ${esc(doc.author)}</div>` : ""}
+    <p class="desc">${esc(doc.description)}</p>
+    <div class="meta-row">
+      <span class="price">${CURRENCY} ${esc(doc.price)}</span>
+      <span class="stars" title="${rs.length} review(s)">${rs.length ? starString(avg) : "no reviews yet"}</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary btn-block" data-request="${doc.id}">Request to acquire</button>
+    </div>
+    <button class="reviews-toggle" data-toggle-reviews="${doc.id}">${open ? "Hide" : "Show"} reviews (${rs.length}) &amp; leave one</button>
+    <div class="reviews-panel ${open?'open':''}">
+      ${rs.length ? rs.map(r=>`
+        <div class="review">
+          <span class="rname">${esc(r.name)}</span>
+          <span class="badge ${r.verified?'badge-verified':'badge-interest'}">${r.verified?'verified acquirer':'prospective reader'}</span>
+          <span class="stars">${starString(r.rating)}</span>
+          <div>${esc(r.comment)}</div>
+        </div>`).join("") : `<div class="hint dark">No reviews yet — be the first.</div>`}
+      <form class="mini" data-review-form="${doc.id}">
+        <div class="row2">
+          <div class="field"><label>Your name</label><input required name="name" placeholder="Jane W."></div>
+          <div class="field"><label>Rating</label>
+            <select name="rating">
+              <option value="5">★★★★★</option><option value="4">★★★★☆</option>
+              <option value="3">★★★☆☆</option><option value="2">★★☆☆</option><option value="1">★☆☆☆☆</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Phone used for payment (optional — verifies your review)</label><input name="phone" placeholder="07XXXXXXXX"></div>
+        <div class="field"><label>Your review</label><textarea required name="comment" placeholder="What did you think, or what are you hoping for?"></textarea></div>
+        <button class="btn btn-ghost btn-sm" type="submit">Post review</button>
+      </form>
+    </div>
+  </div>`;
+}
+
+/* Request-to-acquire modal */
+function renderRequestModal(docId){
+  const doc = documents.find(d=>d.id===docId);
+  if(!doc) return "";
+  return `
+  <div class="overlay" data-overlay="request">
+    <div class="modal">
+      <button class="close" data-close-modal>✕</button>
+      <span class="eyebrow" style="color:var(--ink-soft)">Requesting</span>
+      <h3>${esc(doc.title)}</h3>
+      <p class="hint dark">Pay <strong>${CURRENCY} ${esc(doc.price)}</strong> to the number below, then submit this form with the confirmation code you receive. The admin verifies each payment before access is granted — this usually isn't instant.</p>
+      <div class="pay-box">
+        <div class="label">Send payment to</div>
+        <div class="num">${esc(PAYMENT_NUMBER)}</div>
+      </div>
+      <form class="mini" data-purchase-form="${doc.id}">
+        <div class="field"><label>Your full name</label><input required name="name" placeholder="As sent on payment"></div>
+        <div class="field"><label>Phone number you paid from</label><input required name="phone" placeholder="07XXXXXXXX"></div>
+        <div class="field"><label>Payment confirmation code</label><input required name="code" placeholder="e.g. QK7X9ABCDE"></div>
+        <button class="btn btn-stamp btn-block" type="submit">Submit for verification</button>
+      </form>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   STATUS VIEW  (user checks their own request)
+   ========================================================= */
+function renderStatus(){
+  return `
+  <div class="section-title"><h2>Check my request</h2></div>
+  <div class="panel" style="max-width:480px;">
+    <p class="hint">Enter the ticket number you received when you submitted payment, or your name + phone, to see whether it's been verified.</p>
+    <form class="mini" id="status-form">
+      <div class="field"><label>Ticket number (optional)</label><input name="ticket" placeholder="RQ-XXXXXXXX"></div>
+      <div class="row2">
+        <div class="field"><label>Name</label><input name="name" placeholder="As submitted"></div>
+        <div class="field"><label>Phone</label><input name="phone" placeholder="07XXXXXXXX"></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Check status</button>
+    </form>
+    ${statusError ? `<p class="hint" style="color:var(--stamp)">${esc(statusError)}</p>` : ""}
+    ${statusResult ? renderTicket(statusResult) : ""}
+  </div>`;
+}
+
+function renderTicket(req){
+  const doc = documents.find(d=>d.id===req.docId);
+  const stampClass = req.status==="approved" ? "" : req.status==="rejected" ? "reject" : "pending";
+  const stampText = req.status==="approved" ? "PAYMENT<br>VERIFIED" : req.status==="rejected" ? "NOT<br>VERIFIED" : "AWAITING<br>REVIEW";
+  return `
+  <div class="ticket">
+    <div class="id">${esc(req.id)}</div>
+    <div class="hint dark">${esc(doc ? doc.title : "Document")} — submitted ${fmtDate(req.requestedAt)}</div>
+    <div class="stamp ${stampClass}">${stampText}</div>
+    <div class="status-line">
+      <span class="status-tag ${req.status}">${req.status}</span>
+    </div>
+    ${req.status==="approved" && doc ? `
+      <div class="hint dark" style="margin-top:12px;">Your document is ready:</div>
+      <a class="btn btn-primary btn-block" style="display:block;margin-top:6px;" href="${esc(doc.driveLink)}" target="_blank" rel="noopener">Open / download document</a>
+    ` : ""}
+    ${req.status==="rejected" ? `<p class="hint dark">The admin couldn't verify this payment. If you believe this is a mistake, get in touch with your ticket number above.</p>` : ""}
+    ${req.status==="pending" ? `<p class="hint dark">Still waiting on the admin to confirm your payment. Check back later.</p>` : ""}
+  </div>`;
+}
+
+/* =========================================================
+   ADMIN VIEW
+   ========================================================= */
+function renderAdmin(){
+  if(!isAdmin){
+    return `
+    <div class="lock-screen panel">
+      <span class="eyebrow" style="color:var(--gold)">Restricted</span>
+      <h2 style="margin:8px 0 4px;">Admin sign-in</h2>
+      <p class="hint">This area is for the library's admin only.</p>
+      <form id="admin-login">
+        <input type="password" name="pass" placeholder="Passcode" required>
+        <button class="btn btn-primary btn-block" style="margin-top:12px;" type="submit">Enter</button>
+      </form>
+      <p id="admin-login-error" class="hint" style="color:var(--stamp);"></p>
+    </div>`;
+  }
+
+  const pend = pendingRequests();
+  return `
+  ${usingFallbackStorage ? `<div class="panel" style="border-color:var(--gold);margin-bottom:18px;"><p class="hint" style="color:var(--gold);margin:0;">⚠ Shared storage isn't available in this context, so data is being saved only to this browser (not shared with visitors on the real link). This is normal when previewing the file locally — it will use shared storage once opened through your actual hosted/share link.</p></div>` : ""}
+  <div class="section-title">
+    <h2>Admin</h2>
+    <span class="count">${documents.length} documents · ${pend.length} pending</span>
+    <div style="margin-left:auto;"><button class="btn btn-ghost btn-sm" id="admin-logout">Log out</button></div>
+  </div>
+  <nav class="tabs" style="display:inline-flex;margin-bottom:22px;">
+    <button data-admin-tab="requests" class="${adminTab==='requests'?'active':''}">Requests${pend.length?` (${pend.length})`:''}</button>
+    <button data-admin-tab="documents" class="${adminTab==='documents'?'active':''}">Documents</button>
+    <button data-admin-tab="reviews" class="${adminTab==='reviews'?'active':''}">Reviews</button>
+  </nav>
+  ${adminTab==="requests" ? renderAdminRequests() : adminTab==="documents" ? renderAdminDocuments() : renderAdminReviews()}
+  `;
+}
+
+function renderAdminRequests(){
+  if(!requests.length) return `<div class="panel empty"><div class="glyph">◌</div>No purchase requests yet.</div>`;
+  const sorted = [...requests].sort((a,b)=>b.requestedAt-a.requestedAt);
+  return `
+  <div class="panel" style="overflow-x:auto;">
+    <table>
+      <thead><tr><th>Ticket</th><th>Document</th><th>Buyer</th><th>Code</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        ${sorted.map(r=>{
+          const doc = documents.find(d=>d.id===r.docId);
+          return `<tr>
+            <td class="mono">${esc(r.id)}</td>
+            <td>${esc(doc ? doc.title : "(deleted)")}</td>
+            <td>${esc(r.name)}<br><span class="hint">${esc(r.phone)}</span></td>
+            <td class="mono">${esc(r.code)}</td>
+            <td><span class="status-tag ${r.status}">${r.status}</span></td>
+            <td>
+              ${r.status==="pending" ? `
+                <button class="btn btn-stamp btn-sm" data-approve="${r.id}">Verify &amp; allow</button>
+                <button class="btn btn-danger btn-sm" data-reject="${r.id}">Reject</button>
+              ` : `<button class="btn btn-ghost btn-sm" data-reset="${r.id}">Reset to pending</button>`}
+            </td>
+          </tr>`;
+        }).join("")}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function renderAdminDocuments(){
+  return `
+  <div class="panel" style="margin-bottom:22px;">
+    <h3 style="margin-top:0;">Add a document</h3>
+    <form class="mini" id="add-doc-form">
+      <div class="row2">
+        <div class="field"><label>Title</label><input required name="title" placeholder="Title of the document"></div>
+        <div class="field"><label>Author (optional)</label><input name="author"></div>
+      </div>
+      <div class="field"><label>Description</label><textarea required name="description" placeholder="What is this document about?"></textarea></div>
+      <div class="row2">
+        <div class="field"><label>Price (${CURRENCY})</label><input required name="price" type="number" min="0" step="1"></div>
+        <div class="field"><label>Link to the file (Drive, Dropbox, etc.)</label><input required name="driveLink" placeholder="https://..."></div>
+      </div>
+      <button class="btn btn-primary" type="submit" style="align-self:flex-start;">Add to catalog</button>
+    </form>
+  </div>
+  <div class="panel" style="overflow-x:auto;">
+    <table>
+      <thead><tr><th>Title</th><th>Price</th><th>Link</th><th>Added</th><th></th></tr></thead>
+      <tbody>
+        ${documents.map(d=>`
+          <tr>
+            <td>${esc(d.title)}${d.author?`<br><span class="hint">${esc(d.author)}</span>`:""}</td>
+            <td class="mono">${CURRENCY} ${esc(d.price)}</td>
+            <td><a href="${esc(d.driveLink)}" target="_blank" rel="noopener" style="color:var(--gold);">open ↗</a></td>
+            <td class="hint">${fmtDate(d.addedAt)}</td>
+            <td><button class="btn btn-danger btn-sm" data-delete-doc="${d.id}">Delete</button></td>
+          </tr>`).join("") || `<tr><td colspan="5" class="hint">No documents yet — add your first above.</td></tr>`}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function renderAdminReviews(){
+  if(!reviews.length) return `<div class="panel empty"><div class="glyph">◌</div>No reviews yet.</div>`;
+  const sorted = [...reviews].sort((a,b)=>b.createdAt-a.createdAt);
+  return `
+  <div class="panel" style="overflow-x:auto;">
+    <table>
+      <thead><tr><th>Document</th><th>Reviewer</th><th>Rating</th><th>Comment</th><th></th></tr></thead>
+      <tbody>
+        ${sorted.map(r=>{
+          const doc = documents.find(d=>d.id===r.docId);
+          return `<tr>
+            <td>${esc(doc?doc.title:"(deleted)")}</td>
+            <td>${esc(r.name)} ${r.verified?'<span class="badge badge-verified">verified</span>':''}</td>
+            <td class="mono">${starString(r.rating)}</td>
+            <td>${esc(r.comment)}</td>
+            <td><button class="btn btn-danger btn-sm" data-delete-review="${r.id}">Delete</button></td>
+          </tr>`;
+        }).join("")}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+/* =========================================================
+   EVENT HANDLERS
+   ========================================================= */
+function attachHandlers(){
+  document.querySelectorAll("[data-nav]").forEach(b=>{
+    b.onclick = ()=>{ view=b.dataset.nav; statusResult=null; statusError=null; window._activeModal=null; render(); };
+  });
+
+  // browse: open request modal
+  document.querySelectorAll("[data-request]").forEach(b=>{
+    b.onclick = ()=>{ window._activeModal = ()=>renderRequestModal(b.dataset.request); render(); };
+  });
+  document.querySelectorAll("[data-close-modal]").forEach(b=>{
+    b.onclick = ()=>{ window._activeModal=null; render(); };
+  });
+  const overlay = document.querySelector("[data-overlay]");
+  if(overlay) overlay.addEventListener("click", (e)=>{ if(e.target===overlay){ window._activeModal=null; render(); } });
+
+  // purchase submit
+  const pf = document.querySelector("[data-purchase-form]");
+  if(pf) pf.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const docId = pf.dataset.purchaseForm;
+    const fd = new FormData(pf);
+    const req = {
+      id: uid("RQ"), docId,
+      name: fd.get("name").trim(), phone: fd.get("phone").trim(), code: fd.get("code").trim(),
+      status:"pending", requestedAt: Date.now()
+    };
+    requests.push(req);
+    await saveList("requests", requests);
+    window._activeModal = ()=>`
+      <div class="overlay"><div class="modal">
+        <span class="eyebrow" style="color:var(--ink-soft)">Submitted</span>
+        <h3>Thanks — hang tight</h3>
+        <p class="hint dark">Your payment will be verified by the admin. Save this ticket number to check your status:</p>
+        <div class="pay-box"><div class="label">Ticket</div><div class="num" style="font-size:16px;">${esc(req.id)}</div></div>
+        <button class="btn btn-primary btn-block" data-close-modal>Done</button>
+      </div></div>`;
+    render();
+  });
+
+  // reviews toggle
+  document.querySelectorAll("[data-toggle-reviews]").forEach(b=>{
+    b.onclick = ()=>{ openReviewsFor = (openReviewsFor===b.dataset.toggleReviews) ? null : b.dataset.toggleReviews; render(); };
+  });
+
+  // review submit
+  document.querySelectorAll("[data-review-form]").forEach(f=>{
+    f.addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const docId = f.dataset.reviewForm;
+      const fd = new FormData(f);
+      const name = fd.get("name").trim(), phone = (fd.get("phone")||"").trim();
+      const rv = {
+        id: uid("RV"), docId, name,
+        rating: Number(fd.get("rating")), comment: fd.get("comment").trim(),
+        verified: phone ? isVerifiedForDoc(docId, name, phone) : false,
+        createdAt: Date.now()
+      };
+      reviews.push(rv);
+      await saveList("reviews", reviews);
+      render();
+    });
+  });
+
+  // status check
+  const sf = document.getElementById("status-form");
+  if(sf) sf.addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const fd = new FormData(sf);
+    const ticket = fd.get("ticket").trim();
+    const name = fd.get("name").trim(), phone = fd.get("phone").trim();
+    let found = null;
+    if(ticket) found = requests.find(r=>r.id.toLowerCase()===ticket.toLowerCase());
+    else if(name && phone) found = [...requests].sort((a,b)=>b.requestedAt-a.requestedAt)
+      .find(r=>r.name.trim().toLowerCase()===name.toLowerCase() && r.phone.trim()===phone);
+    if(found){ statusResult=found; statusError=null; }
+    else { statusResult=null; statusError="No matching request found. Check your details and try again."; }
+    render();
+  });
+
+  // admin login
+  const lf = document.getElementById("admin-login");
+  if(lf) lf.addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const pass = (new FormData(lf).get("pass") || "").trim();
+    if(pass === ADMIN_PASSCODE){
+      isAdmin = true; sessionStorage.setItem("rr_admin","true"); render();
+    } else {
+      document.getElementById("admin-login-error").textContent = "Incorrect passcode.";
+    }
+  });
+  const logout = document.getElementById("admin-logout");
+  if(logout) logout.onclick = ()=>{ isAdmin=false; sessionStorage.removeItem("rr_admin"); render(); };
+
+  // admin tabs
+  document.querySelectorAll("[data-admin-tab]").forEach(b=>{
+    b.onclick = ()=>{ adminTab=b.dataset.adminTab; render(); };
+  });
+
+  // add document
+  const adf = document.getElementById("add-doc-form");
+  if(adf) adf.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const fd = new FormData(adf);
+    documents.push({
+      id: uid("DOC"), title: fd.get("title").trim(), author: fd.get("author").trim(),
+      description: fd.get("description").trim(), price: fd.get("price"),
+      driveLink: fd.get("driveLink").trim(), addedAt: Date.now()
+    });
+    await saveList("documents", documents);
+    render();
+  });
+
+  // delete document
+  document.querySelectorAll("[data-delete-doc]").forEach(b=>{
+    b.onclick = async ()=>{
+      if(!confirm("Delete this document? Requests and reviews tied to it will remain but show as (deleted).")) return;
+      documents = documents.filter(d=>d.id!==b.dataset.deleteDoc);
+      await saveList("documents", documents);
+      render();
+    };
+  });
+
+  // approve / reject / reset requests
+  document.querySelectorAll("[data-approve]").forEach(b=>{
+    b.onclick = async ()=>{
+      const r = requests.find(x=>x.id===b.dataset.approve);
+      r.status="approved"; r.decidedAt=Date.now();
+      await saveList("requests", requests); render();
+    };
+  });
+  document.querySelectorAll("[data-reject]").forEach(b=>{
+    b.onclick = async ()=>{
+      const r = requests.find(x=>x.id===b.dataset.reject);
+      r.status="rejected"; r.decidedAt=Date.now();
+      await saveList("requests", requests); render();
+    };
+  });
+  document.querySelectorAll("[data-reset]").forEach(b=>{
+    b.onclick = async ()=>{
+      const r = requests.find(x=>x.id===b.dataset.reset);
+      r.status="pending"; r.decidedAt=null;
+      await saveList("requests", requests); render();
+    };
+  });
+
+  // delete review
+  document.querySelectorAll("[data-delete-review]").forEach(b=>{
+    b.onclick = async ()=>{
+      reviews = reviews.filter(r=>r.id!==b.dataset.deleteReview);
+      await saveList("reviews", reviews);
+      render();
+    };
+  });
+}
+
+bootstrap();
+</script>
+</body>
+</html>
